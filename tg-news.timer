@@ -1,0 +1,13 @@
+[Unit]
+Description=Запуск tg-news.service каждый день в 10:11
+
+[Timer]
+# Явно указываем Europe/Moscow, чтобы не зависеть от системной таймзоны VPS
+# (если на сервере стоит UTC или любая другая зона — таймер всё равно сработает в 10:11 по МСК)
+OnCalendar=*-*-* 10:11:00 Europe/Moscow
+Persistent=true
+# Persistent=true означает: если сервер был выключен в 10:11,
+# таймер сработает сразу после следующего включения.
+
+[Install]
+WantedBy=timers.target

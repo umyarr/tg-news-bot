@@ -1,0 +1,10 @@
+[Unit]
+Description=Главная новость дня (GigaChat MAX) -> Telegram
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/tg-news-bot
+ExecStart=/root/tg-news-bot/venv/bin/python3 /root/tg-news-bot/main.py
+User=root
