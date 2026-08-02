@@ -2,15 +2,15 @@
 
 🌐 [Русский](translations/ru/README.md) | [中文](translations/zh/README.md)
 
-A Telegram bot that collects headlines from Russian RSS feeds, picks the most important story using **Groq (Llama 3.3 70B)**, and publishes a daily post to a Telegram channel — every day at 10:11 Moscow time.
+A Telegram bot that collects headlines from Russian RSS feeds, classifies them into six fixed themes using **Groq (Llama 3.3 70B)**, and publishes a daily theme count to a Telegram channel — every day at 10:11 Moscow time.
 
 ## How it works
 
-1. Scrapes RSS feeds (TASS, RIA Novosti, Lenta.ru, RBC) for the last 24 hours
-2. Sends headlines to Llama 3.3 70B via Groq API
-3. The model picks one story, writes a post with a wordplay intro, and explains why it matters
-4. Publishes to Telegram channel via Bot API
-5. Saves used intros to avoid repetition across days
+1. Scrapes RSS feeds (TASS, RIA Novosti, Lenta.ru, RBC)
+2. Takes only headlines from the previous calendar day in `Europe/Moscow`
+3. Sends headlines to Llama 3.3 70B via Groq API in batches for classification into six fixed themes
+4. Counts how many headlines fall into each theme, including zeros
+5. Publishes a short daily summary with `🤖` and a one-line conclusion
 
 ## Stack
 
@@ -19,6 +19,19 @@ A Telegram bot that collects headlines from Russian RSS feeds, picks the most im
 - feedparser — RSS parsing
 - Telegram Bot API
 - systemd timer — daily scheduling
+
+## Themes
+
+The bot always reports these six themes:
+
+1. Боевые действия
+2. Спорт
+3. Кино
+4. Видеоигры
+5. Гуманитарные науки
+6. Естественные науки
+
+Headlines that do not fit these categories are skipped and do not appear in the final counts.
 
 ## Setup
 
@@ -57,5 +70,6 @@ The timer fires at **10:11 Europe/Moscow** regardless of VPS timezone.
 
 - **RSS sources** — edit `RSS_FEEDS` list in `main.py`
 - **Posting time** — edit `OnCalendar` in `tg-news.timer`
-- **Prompt / tone** — edit `ask_groq()` in `main.py`
-- **Intro history** — stored in `used_intros.txt`, auto-managed
+- **Themes / classification rules** — edit `TOPICS` and `classify_headlines()` in `main.py`
+- **Post format** — edit `format_post()` in `main.py`
+- **Conclusion tone** — edit `build_conclusion()` in `main.py`

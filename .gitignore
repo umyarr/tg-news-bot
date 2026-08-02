@@ -3,3 +3,4 @@ venv/
 __pycache__/
 *.pyc
 used_intros.txt
+runtime_state.json
